@@ -1,0 +1,18 @@
+{
+  "name": "RADICAL HONESTY",
+  "short_name": "Radical Honesty",
+  "description": "Nocturnal intimacy & tension suite \u2014 310 cards",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0c0a0b",
+  "theme_color": "#0c0a0b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

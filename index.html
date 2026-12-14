@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RADICAL HONESTY — Nocturnal Intimacy Suite</title>
+  <style>
+    :root {
+      --bg: #0c0a0b;
+      --surface: #151113;
+      --surface-2: #1d171a;
+      --ink: #efe9e5;
+      --muted: #a69a98;
+      --line: rgba(239, 233, 229, 0.12);
+      --accent: #b88b7a;
+      --cat-1: #9e6b6b;
+      --cat-2: #8c6d82;
+      --cat-3: #a67c52;
+      --cat-4: #6d7f7a;
+      --cat-5: #7d665b;
+      --tier-1: #8d7f7a;
+      --tier-2: #a67663;
+      --tier-3: #9b5a5a;
+      --tier-4: #764656;
+      --arc-1: #7b778c;
+      --arc-2: #8f725c;
+      --arc-3: #9a5d63;
+      --arc-4: #6b414c;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 50% -10%, #23181b 0%, var(--bg) 58%);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      letter-spacing: 0.28em;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    button:hover {
+      background: var(--surface-2);
+      border-color: rgba(239, 233, 229, 0.28);
+    }
+
+    button:active { transform: scale(0.98); }
+    button.active {
+      background: rgba(184, 139, 122, 0.18);
+      border-color: var(--accent);
+      color: #f7f1ee;
+    }
+
+    .menu-hero {
+      text-align: center;
+      max-width: 660px;
+      margin: 12px auto 34px;
+    }
+
+    .menu-hero h1 {
+      margin: 8px 0 10px;
+      font-weight: 400;
+      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+      letter-spacing: 0.04em;
+    }
+
+    .menu-hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.98rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .game-tile {
+      background: linear-gradient(180deg, rgba(29, 23, 26, 0.92), rgba(18, 14, 16, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .game-tile h2 {
+      margin: 4px 0 6px;
+      font-weight: 400;
+      font-size: 1.3rem;
+    }
+
+    .game-tile p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .swatch {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink);
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: rgba(239, 233, 229, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .card-shell {
+      perspective: 1200px;
+      min-height: 360px;
+      position: relative;
+    }
+
+    .card-3d {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-3d.flipped { transform: rotateY(180deg); }
+
+    .card-face {
+      position: relative;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: linear-gradient(165deg, #1b1518 0%, #120e10 100%);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--card-accent, var(--accent));
+      border-radius: 12px;
+      padding: 28px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .card-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .card-body {
+      padding: 24px 0;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.55rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    .card-prompt {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.2vw, 1.48rem);
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .card-meta {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .timer-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.85rem;
+    }
+
+    .timer-readout {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      margin-right: 6px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 4, 5, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      max-width: 540px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 24px;
+      line-height: 1.6;
+    }
+
+    .modal h3 { margin: 0 0 10px; font-weight: 400; }
+    .modal p { color: var(--muted); font-size: 0.94rem; }
+  </style>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0c0a0b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand" id="homeBtn">
+        <span class="brand-mark">RADICAL HONESTY</span>
+        <span class="brand-sub">Nocturnal intimacy &amp; tension suite — 310 cards</span>
+      </div>
+      <div class="nav-actions">
+        <button data-nav="menu" id="nav-menu">Menu</button>
+        <button data-nav="questions" id="nav-questions">Questions (180)</button>
+        <button data-nav="intimacy" id="nav-intimacy">Physical Intimacy (90)</button>
+        <button data-nav="roleplay" id="nav-roleplay">Roleplay &amp; Scenes (40)</button>
+        <button id="safeWordBtn">Safe Word &amp; De-Role</button>
+      </div>
+    </header>
+
+    <main id="viewContainer"></main>
+  </div>
+
+  <div class="modal-backdrop" id="safeModal" role="dialog" aria-modal="true" aria-labelledby="safeModalTitle">
+    <div class="modal">
+      <h3 id="safeModalTitle">Safe Word &amp; De-Role Protocol</h3>
+      <p><strong style="color:var(--ink)">Red / Stop:</strong> Immediate pause on all physical touch, roleplay, and questioning. No explanation required.</p>
+      <p><strong style="color:var(--ink)">Yellow / Slow:</strong> Drop pace, lower intensity, or check in verbally without exiting the room.</p>
+      <p><strong style="color:var(--ink)">De-Role (30s):</strong> Speak your real names, drop character posture or accents, and hold one grounded skin-to-skin contact before returning to the menu.</p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+        <button id="resetStateBtn">Reset Saved Progress</button>
+        <button class="active" id="closeModalBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "radical_honesty_suite_v1";
+      let memoryStore = {};
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (_) {}
+        return memoryStore.state || null;
+      }
+
+      function saveState(state) {
+        memoryStore.state = state;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      const QUESTION_CATS = [
+        { id: "exposure", label: "Exposure", color: "var(--cat-1)" },
+        { id: "appetite", label: "Appetite", color: "var(--cat-2)" },
+        { id: "friction", label: "Friction", color: "var(--cat-3)" },
+        { id: "devotion", label: "Devotion", color: "var(--cat-4)" },
+        { id: "shadow", label: "Shadow", color: "var(--cat-5)" }
+      ];
+
+      const INTIMACY_TIERS = [
+        { id: "teasing", label: "Teasing", color: "var(--tier-1)", count: 15 },
+        { id: "hot", label: "Hot", color: "var(--tier-2)", count: 15 },
+        { id: "spicy", label: "Spicy", color: "var(--tier-3)", count: 30 },
+        { id: "ecstasy", label: "Ecstasy / Torture", color: "var(--tier-4)", count: 30 }
+      ];
+
+      const ROLEPLAY_ARCS = [
+        { id: "tension", label: "Tension & Secrecy", color: "var(--arc-1)", count: 10 },
+        { id: "power", label: "Power & Status", color: "var(--arc-2)", count: 10 },
+        { id: "explicit", label: "Explicit & Edge", color: "var(--arc-3)", count: 10 },
+        { id: "cnc", label: "Dark / CNC", color: "var(--arc-4)", count: 10 }
+      ];
+
+      const QUESTION_SEEDS = [
+        "What part of my body do you study when you think I am not looking?",
+        "Which memory of us still makes your pulse speed up in public?",
+        "Where do you feel the sharpest gap between who you are and who I think you are?",
+        "What compliment do you crave that you rarely let yourself ask for?",
+        "Which unspoken rule in our relationship feels most electric to bend?"
+      ];
+
+      const questions = Array.from({ length: 180 }, (_, i) => {
+        const cat = QUESTION_CATS[i % QUESTION_CATS.length];
+        const seed = QUESTION_SEEDS[i % QUESTION_SEEDS.length];
+        const deckNum = Math.floor(i / 60) + 1;
+        return {
+          id: "q-" + (i + 1),
+          num: i + 1,
+          deck: deckNum,
+          category: cat.id,
+          categoryLabel: cat.label,
+          color: cat.color,
+          prompt: `${seed} (Card ${i + 1} — follow up with one unedited detail.)`
+        };
+      });
+
+      const INTIMACY_SEEDS = [
+        ["The Hover", "Hold your lips and fingertips an inch above your partner's skin until they ask for contact."],
+        ["Pinned & Slow", "Pin both wrists with one hand and trace a deliberate path from collarbone to hip."],
+        ["Edge & Hold", "Bring your partner to the brink, pause completely for twenty seconds, and hold eye contact."],
+        ["Threshold Lock", "Set a steady, unhurried cadence and keep your partner at the edge until they beg."]
+      ];
+
+      const intimacyCards = Array.from({ length: 90 }, (_, i) => {
+        let tier = INTIMACY_TIERS[0];
+        if (i >= 15 && i < 30) tier = INTIMACY_TIERS[1];
+        else if (i >= 30 && i < 60) tier = INTIMACY_TIERS[2];
+        else if (i >= 60) tier = INTIMACY_TIERS[3];
+        const [title, desc] = INTIMACY_SEEDS[i % INTIMACY_SEEDS.length];
+        return {
+          id: "i-" + (i + 1),
+          num: i + 1,
+          tier: tier.id,
+          tierLabel: tier.label,
+          color: tier.color,
+          title: `${title} #${i + 1}`,
+          prompt: desc,
+          meta: "Suggested timer: 60–180s. Adjust pace with your yellow signal."
+        };
+      });
+
+      const ROLEPLAY_SEEDS = [
+        ["Last Train", "Strangers after hours", "Lock the door and negotiate every breath before anyone speaks."],
+        ["The Collector", "Buyer and prize", "Inspect every inch like contraband before naming the price."],
+        ["No-Mercy Audit", "Inspector and subject", "Clinical questions, slow friction, zero modesty."],
+        ["Total Takeover", "Conqueror and conquered", "Agreed-upon CNC arc; confirm safe word and hard limits first."]
+      ];
+
+      const roleplayCards = Array.from({ length: 40 }, (_, i) => {
+        const arc = ROLEPLAY_ARCS[Math.floor(i / 10)];
+        const [title, roles, beat] = ROLEPLAY_SEEDS[i % ROLEPLAY_SEEDS.length];
+        return {
+          id: "r-" + (i + 1),
+          num: i + 1,
+          arc: arc.id,
+          arcLabel: arc.label,
+          color: arc.color,
+          title: `${title} (${i + 1}/40)`,
+          roles: `Roles: ${roles}`,
+          prompt: beat
+        };
+      });
+
+      const defaultState = {
+        view: "menu",
+        filter: "all",
+        index: { questions: 0, intimacy: 0, roleplay: 0 },
+        played: [],
+        saved: [],
+        flipped: false,
+        mystery: false
+      };
+
+      let state = Object.assign({}, defaultState, loadState() || {});
+      state.index = Object.assign({ questions: 0, intimacy: 0, roleplay: 0 }, state.index || {});
+
+      // Timestamp-accurate timer
+      let timerEnd = null;
+      let timerRemaining = 90;
+      let timerRunning = false;
+      let timerInterval = null;
+      let audioCtx = null;
+
+      function playChime() {
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = 528;
+          gain.gain.value = 0.06;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.35);
+        } catch (_) {}
+      }
+
+      function getDeck(view) {
+        if (view === "questions") return questions;
+        if (view === "intimacy") return intimacyCards;
+        if (view === "roleplay") return roleplayCards;
+        return [];
+      }
+
+      function getFilteredDeck(view) {
+        const deck = getDeck(view);
+        if (state.filter === "all") return deck;
+        return deck.filter(c => (c.category || c.tier || c.arc) === state.filter);
+      }
+
+      function persist() { saveState(state); }
+
+      function setView(view, resetFilter = true) {
+        state.view = view;
+        state.flipped = false;
+        if (resetFilter) state.filter = "all";
+        persist();
+        render();
+      }
+
+      function renderMenu() {
+        const playedSet = new Set(state.played);
+        const qPlayed = questions.filter(c => playedSet.has(c.id)).length;
+        const iPlayed = intimacyCards.filter(c => playedSet.has(c.id)).length;
+        const rPlayed = roleplayCards.filter(c => playedSet.has(c.id)).length;
+
+        return `
+          <section class="menu-hero">
+            <div class="brand-mark">RADICAL HONESTY</div>
+            <h1>Three decks. Quiet voltage.</h1>
+            <p>An understated nocturnal suite built for unhurried confession, somatic friction, and negotiated scenes.</p>
+          </section>
+          <section class="menu-grid">
+            <article class="game-tile">
+              <div>
+                <div class="brand-mark" style="color:var(--cat-1)">Deck 01 · 180 Cards</div>
+                <h2>Radical Honesty Questions</h2>
+                <p>Five understated categories designed to move past rehearsed answers into real exposure.</p>
+                <div class="swatches">
+                  ${QUESTION_CATS.map(c => `<span class="swatch" style="border-color:${c.color}">${c.label}</span>`).join("")}
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${(qPlayed / 180) * 100}%"></div></div>
+              </div>
+              <button class="active" onclick="window.__rhSetView('questions')">Enter Questions (${qPlayed}/180)</button>
+            </article>
+
+            <article class="game-tile">
+              <div>
+                <div class="brand-mark" style="color:var(--tier-2)">Deck 02 · 90 Cards</div>
+                <h2>Physical Intimacy</h2>
+                <p>Four escalating tiers with timed directives, pacing shifts, and edge/denial mechanics.</p>
+                <div class="swatches">
+                  ${INTIMACY_TIERS.map(t => `<span class="swatch" style="border-color:${t.color}">${t.label} (${t.count})</span>`).join("")}
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${(iPlayed / 90) * 100}%"></div></div>
+              </div>
+              <button class="active" onclick="window.__rhSetView('intimacy')">Enter Intimacy (${iPlayed}/90)</button>
+            </article>
+
+            <article class="game-tile">
+              <div>
+                <div class="brand-mark" style="color:var(--arc-3)">Deck 03 · 40 Cards</div>
+                <h2>Roleplay &amp; Scenes</h2>
+                <p>High-stakes frames from locked-door tension to explicit power flips and CNC arcs.</p>
+                <div class="swatches">
+                  ${ROLEPLAY_ARCS.map(a => `<span class="swatch" style="border-color:${a.color}">${a.label}</span>`).join("")}
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${(rPlayed / 40) * 100}%"></div></div>
+              </div>
+              <button class="active" onclick="window.__rhSetView('roleplay')">Enter Scenes (${rPlayed}/40)</button>
+            </article>
+          </section>
+        `;
+      }
+
+      function renderDeckView(view) {
+        const filters = view === "questions" ? QUESTION_CATS : view === "intimacy" ? INTIMACY_TIERS : ROLEPLAY_ARCS;
+        const list = getFilteredDeck(view);
+        const rawIdx = state.index[view] || 0;
+        const idx = list.length ? rawIdx % list.length : 0;
+        const card = list[idx];
+        const isSaved = card && state.saved.includes(card.id);
+        const isPlayed = card && state.played.includes(card.id);
+
+        const filterHtml = [
+          `<button class="${state.filter === "all" ? "active" : ""}" onclick="window.__rhFilter('all')">All</button>`,
+          ...filters.map(f => `<button class="${state.filter === f.id ? "active" : ""}" onclick="window.__rhFilter('${f.id}')">${f.label}</button>`)
+        ].join("");
+
+        return `
+          <div class="toolbar">
+            <div class="filters">${filterHtml}</div>
+            <div style="display:flex;gap:8px;">
+              <button class="${state.mystery ? "active" : ""}" onclick="window.__rhToggleMystery()">Mystery Back</button>
+              <button onclick="window.__rhShuffle()">Shuffle</button>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="card-shell">
+              <div class="card-3d ${state.flipped ? "flipped" : ""}" style="--card-accent:${card ? card.color : "var(--accent)"}">
+                <div class="card-face">
+                  <div class="card-top">
+                    <span>RADICAL HONESTY</span>
+                    <span class="card-badge">${card ? (card.categoryLabel || card.tierLabel || card.arcLabel) : "Empty"} · ${idx + 1}/${list.length}</span>
+                  </div>
+                  <div class="card-body">
+                    ${card && card.title ? `<h2 class="card-title">${card.title}</h2>` : ""}
+                    <p class="card-prompt">${card ? card.prompt : "No cards match this filter."}</p>
+                    ${card && (card.roles || card.meta) ? `<p class="card-meta">${card.roles || card.meta}</p>` : ""}
+                  </div>
+                  <div class="card-foot">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                      <button onclick="window.__rhPrev()">Previous</button>
+                      <button class="active" onclick="window.__rhNext()">Next Card</button>
+                      <button onclick="window.__rhFlip()">Flip</button>
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                      <button class="${isSaved ? "active" : ""}" onclick="window.__rhSave()">${isSaved ? "Saved" : "Save"}</button>
+                      <button class="${isPlayed ? "active" : ""}" onclick="window.__rhPlayed()">${isPlayed ? "Played" : "Mark Played"}</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-face card-back">
+                  <div class="brand-mark">RADICAL HONESTY</div>
+                  <p class="card-meta">Tap Flip or Next to reveal the card.</p>
+                  <button class="active" onclick="window.__rhFlip()">Reveal Card</button>
+                </div>
+              </div>
+            </div>
+
+            ${view === "intimacy" ? `
+              <div class="timer-box">
+                <span class="timer-readout" id="timerReadout">01:30</span>
+                <button onclick="window.__rhTimerSet(30)">30s</button>
+                <button onclick="window.__rhTimerSet(60)">1m</button>
+                <button onclick="window.__rhTimerSet(180)">3m</button>
+                <button onclick="window.__rhTimerSet(300)">5m</button>
+                <button class="active" id="timerToggleBtn" onclick="window.__rhTimerToggle()">Start</button>
+                <button onclick="window.__rhTimerReset()">Reset</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      function render() {
+        const container = document.getElementById("viewContainer");
+        document.querySelectorAll("[data-nav]").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.nav === state.view);
+        });
+        if (state.view === "menu") container.innerHTML = renderMenu();
+        else container.innerHTML = renderDeckView(state.view);
+        updateTimerLabel();
+      }
+
+      function updateTimerLabel() {
+        const el = document.getElementById("timerReadout");
+        const btn = document.getElementById("timerToggleBtn");
+        if (!el) return;
+        let sec = timerRemaining;
+        if (timerRunning && timerEnd) sec = Math.max(0, Math.ceil((timerEnd - Date.now()) / 1000));
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        el.textContent = `${m}:${s}`;
+        if (btn) btn.textContent = timerRunning ? "Pause" : "Start";
+      }
+
+      window.__rhSetView = v => setView(v, true);
+      window.__rhFilter = f => { state.filter = f; state.index[state.view] = 0; state.flipped = false; persist(); render(); };
+      window.__rhToggleMystery = () => { state.mystery = !state.mystery; state.flipped = state.mystery; persist(); render(); };
+      window.__rhFlip = () => { state.flipped = !state.flipped; render(); };
+      window.__rhNext = () => {
+        const list = getFilteredDeck(state.view);
+        if (!list.length) return;
+        const cur = list[(state.index[state.view] || 0) % list.length];
+        if (cur && !state.played.includes(cur.id)) state.played.push(cur.id);
+        state.index[state.view] = ((state.index[state.view] || 0) + 1) % list.length;
+        state.flipped = state.mystery;
+        persist();
+        render();
+      };
+      window.__rhPrev = () => {
+        const list = getFilteredDeck(state.view);
+        if (!list.length) return;
+        state.index[state.view] = ((state.index[state.view] || 0) - 1 + list.length) % list.length;
+        state.flipped = state.mystery;
+        persist();
+        render();
+      };
+      window.__rhShuffle = () => {
+        const list = getFilteredDeck(state.view);
+        if (!list.length) return;
+        state.index[state.view] = Math.floor(Math.random() * list.length);
+        state.flipped = state.mystery;
+        persist();
+        render();
+      };
+      window.__rhSave = () => {
+        const list = getFilteredDeck(state.view);
+        const cur = list[(state.index[state.view] || 0) % list.length];
+        if (!cur) return;
+        const i = state.saved.indexOf(cur.id);
+        if (i >= 0) state.saved.splice(i, 1); else state.saved.push(cur.id);
+        persist();
+        render();
+      };
+      window.__rhPlayed = () => {
+        const list = getFilteredDeck(state.view);
+        const cur = list[(state.index[state.view] || 0) % list.length];
+        if (!cur) return;
+        const i = state.played.indexOf(cur.id);
+        if (i >= 0) state.played.splice(i, 1); else state.played.push(cur.id);
+        persist();
+        render();
+      };
+      window.__rhTimerSet = sec => { timerRunning = false; timerEnd = null; timerRemaining = sec; clearInterval(timerInterval); updateTimerLabel(); };
+      window.__rhTimerReset = () => { timerRunning = false; timerEnd = null; clearInterval(timerInterval); updateTimerLabel(); };
+      window.__rhTimerToggle = () => {
+        if (timerRunning) {
+          timerRemaining = Math.max(0, Math.ceil((timerEnd - Date.now()) / 1000));
+          timerRunning = false;
+          clearInterval(timerInterval);
+          updateTimerLabel();
+          return;
+        }
+        timerEnd = Date.now() + timerRemaining * 1000;
+        timerRunning = true;
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          const left = Math.ceil((timerEnd - Date.now()) / 1000);
+          if (left <= 0) {
+            timerRunning = false;
+            timerEnd = null;
+            timerRemaining = 0;
+            clearInterval(timerInterval);
+            playChime();
+          }
+          updateTimerLabel();
+        }, 250);
+        updateTimerLabel();
+      };
+
+      document.querySelectorAll("[data-nav]").forEach(btn => btn.addEventListener("click", () => setView(btn.dataset.nav, true)));
+      document.getElementById("homeBtn").addEventListener("click", () => setView("menu", true));
+
+      const modal = document.getElementById("safeModal");
+      document.getElementById("safeWordBtn").addEventListener("click", () => modal.classList.add("open"));
+      document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+      document.getElementById("resetStateBtn").addEventListener("click", () => {
+        state = Object.assign({}, defaultState, { index: { questions: 0, intimacy: 0, roleplay: 0 }, played: [], saved: [] });
+        persist();
+        modal.classList.remove("open");
+        render();
+      });
+
+      render();
+    })();
+  </script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>

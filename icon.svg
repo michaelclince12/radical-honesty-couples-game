@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0c0a0b"/>
+  <rect x="32" y="32" width="448" height="448" rx="72" fill="none" stroke="#b88b7a" stroke-opacity="0.35" stroke-width="4"/>
+  <text x="256" y="236" text-anchor="middle" fill="#efe9e5" font-family="Georgia, serif" font-size="64" letter-spacing="8">RH</text>
+  <line x1="156" y1="274" x2="356" y2="274" stroke="#b88b7a" stroke-width="3"/>
+  <text x="256" y="322" text-anchor="middle" fill="#a69a98" font-family="sans-serif" font-size="22" letter-spacing="10">HONESTY</text>
+</svg>
